@@ -1,0 +1,27 @@
+
+<section class="py-20 bg-gray-50">
+  <div class="container mx-auto px-6">
+    <div appScrollAnimation class="text-center mb-12">
+      <h2 class="text-4xl font-bold text-gray-800 mb-2">What Our Guests Say</h2>
+      <p class="text-lg text-gray-600">Real stories from our valued visitors.</p>
+    </div>
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+      @for (review of reviews; track review.author) {
+        <div appScrollAnimation class="bg-white p-8 rounded-lg shadow-lg">
+          <div class="flex items-center mb-4">
+            <div class="flex text-yellow-400">
+              @for (star of getStars(review.rating); track $index) {
+                <svg class="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              }
+            </div>
+          </div>
+          <p class="text-gray-700 italic mb-4">"{{ review.text }}"</p>
+          <div class="text-right">
+            <p class="font-bold text-gray-900">{{ review.author }}</p>
+            <p class="text-sm text-gray-500">{{ review.date }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

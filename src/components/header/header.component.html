@@ -1,0 +1,43 @@
+
+<header [class.bg-white]="isScrolled()" [class.shadow-md]="isScrolled()" [class.text-gray-800]="isScrolled()" [class.text-white]="!isScrolled()" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out">
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <a routerLink="/" class="text-2xl font-bold tracking-wider">Canaan Breakfast</a>
+    
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center space-x-8">
+      @for(link of navLinks; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="text-amber-500 font-semibold" [routerLinkActiveOptions]="{exact: link.path === '/'}" class="cursor-pointer hover:text-amber-500 transition-colors duration-200">{{ link.label }}</a>
+      }
+      <a routerLink="/rooms" class="cursor-pointer bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-full transition-colors duration-300">
+        Book Now
+      </a>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <div class="md:hidden">
+      <button (click)="toggleMenu()" class="focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          @if (!isMenuOpen()) {
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          } @else {
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          }
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (isMenuOpen()) {
+    <div class="md:hidden bg-white text-gray-800 absolute top-full left-0 w-full shadow-lg">
+      <nav class="flex flex-col items-center py-4">
+        @for(link of navLinks; track link.path) {
+          <a [routerLink]="link.path" routerLinkActive="text-amber-500 font-semibold" [routerLinkActiveOptions]="{exact: link.path === '/'}" (click)="closeMenu()" class="cursor-pointer py-2 hover:text-amber-500 transition-colors duration-200">{{ link.label }}</a>
+        }
+        <a routerLink="/rooms" (click)="closeMenu()" class="cursor-pointer mt-4 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-6 rounded-full transition-colors duration-300">
+          Book Now
+        </a>
+      </nav>
+    </div>
+  }
+</header>

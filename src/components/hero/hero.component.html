@@ -1,0 +1,27 @@
+
+<section class="relative h-screen flex items-center justify-center text-white">
+  <div class="absolute inset-0 bg-black opacity-50 z-10"></div>
+  <img [ngSrc]="heroImageUrl" fill priority class="object-cover" alt="View of Canaan Breakfast hotel exterior">
+  
+  <div class="relative z-20 text-center px-4">
+    <div appScrollAnimation>
+      <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight tracking-wide" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.7);">
+        Welcome to Canaan Breakfast
+      </h1>
+      <p class="text-lg md:text-2xl mb-2" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.7);">
+        Experience unparalleled comfort in the heart of Addis Ababa.
+      </p>
+      <div class="flex items-center justify-center space-x-2 text-yellow-400 mb-8">
+        <span class="font-bold text-xl">5.0</span>
+        <!-- Star Icons -->
+        @for (i of [1,2,3,4,5]; track i) {
+          <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        }
+        <span class="text-white text-lg">(2 Reviews)</span>
+      </div>
+      <a routerLink="/rooms" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-transform duration-300 transform hover:scale-105">
+        Explore Rooms
+      </a>
+    </div>
+  </div>
+</section>
